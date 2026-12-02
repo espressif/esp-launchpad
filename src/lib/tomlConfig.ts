@@ -10,7 +10,7 @@ export interface MultipartImage {
 export interface AppConfig {
   description?: string;
   chipsets: string[];
-  /** Maps a lowercased chipset name (or dev-kit name) to a firmware image filename. */
+  /** Maps a lowercased chipset name (or dev-kit name) to a firmware image. The value is a filename string by default, or a MultipartImage ({ parts, addresses }) when multipart flashing is in effect for this app */
   image: Record<string, string | MultipartImage>;
   /** Maps a lowercased chipset name to the list of supported dev-kit names. */
   developKits?: Record<string, string[]>;
